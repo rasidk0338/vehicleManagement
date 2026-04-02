@@ -1,0 +1,159 @@
+<%- include('../partials/style') %>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen">
+
+  <%- include('../partials/header') %>
+
+  <main class="container mx-auto mt-24 mb-12 max-w-2xl px-4">
+    
+    <div class="bg-white/5 backdrop-blur-lg rounded-2xl shadow-xl border border-white/10 p-8 md:p-12">
+      <!-- Heading -->
+      <h1 class="text-3xl font-bold mb-2 text-center text-yellow-300">
+        Create an account
+      </h1>
+      <p class="text-gray-400 text-center mb-8">
+        Join us for vehicle paperwork services
+      </p>
+      <!-- Flash Messages -->
+
+      <form action="/signup" method="POST">  
+
+        <!-- Name -->
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-white mb-2">Full Name</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+              <i class="fas fa-user"></i>
+            </span>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your full name"
+              class="w-full pl-10 pr-4 py-3 bg-gray-800/60 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 transition"
+              required />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-white mb-2">Email</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+              <i class="fas fa-envelope"></i>
+            </span>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              class="w-full pl-10 pr-4 py-3 bg-gray-800/60 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 transition"
+              required />
+          </div>
+        </div>
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-white mb-2">Mobile number</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+              <i class="fas fa-envelope"></i>
+            </span>
+            <input
+              type="tel"
+              name="mobileNumber"
+              placeholder="Enter whatsApp mobile number"
+              class="w-full pl-10 pr-4 py-3 bg-gray-800/60 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 transition"
+              required />
+          </div>
+        </div>
+
+        
+        <!-- Password -->
+<div class="mb-5">
+  <label class="block text-sm font-medium text-white mb-2">Password</label>
+  <div class="relative">
+    
+    <!-- Left Icon -->
+    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+      <i class="fas fa-lock"></i>
+    </span>
+
+    <!-- Input -->
+    <input
+      id="password"
+      type="password"
+      name="password"
+      placeholder="Create a password"
+      class="w-full pl-10 pr-12 py-3 bg-gray-800/60 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 transition"
+      required />
+
+    <!-- Eye Icon -->
+    <span onclick="togglePassword('password', this)"
+      class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 cursor-pointer hover:text-yellow-300">
+      <i class="fas fa-eye"></i>
+    </span>
+
+  </div>
+</div>
+
+       <!-- Confirm Password -->
+<div class="mb-6">
+  <label class="block text-sm font-medium text-white mb-2">Confirm Password</label>
+  <div class="relative">
+    
+    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+      <i class="fas fa-lock"></i>
+    </span>
+
+    <input
+      id="confirmPassword"
+      type="password"
+      name="confirmPassword"
+      placeholder="Confirm your password"
+      class="w-full pl-10 pr-12 py-3 bg-gray-800/60 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 transition"
+      required />
+
+    <span onclick="togglePassword('confirmPassword', this)"
+      class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 cursor-pointer hover:text-yellow-300">
+      <i class="fas fa-eye"></i>
+    </span>
+
+  </div>
+</div>
+
+        <!-- Button -->
+        <button type="submit"
+          class="w-full py-3 rounded-lg font-semibold text-yellow-300 border border-yellow-400/40 relative transition duration-300 hover:border-yellow-300 hover:shadow-[0_0_25px_rgba(253,224,71,0.7)]">
+          Sign Up
+        </button>
+
+        <!-- Footer -->
+        <p class="text-center mt-6 text-gray-400">
+          Already have an account?
+          <a href="/login" class="text-white hover:underline font-medium">
+            Log in
+          </a>
+        </p>
+
+      </form>
+
+    </div>
+  </main>
+  <script>
+  function togglePassword(id, el) {
+    const input = document.getElementById(id);
+    const icon = el.querySelector("i");
+
+    if (input.type === "password") {
+      input.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      input.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  }
+</script>
+
+</body>
+</html>

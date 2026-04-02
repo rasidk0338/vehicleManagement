@@ -1,0 +1,230 @@
+<%-include("../partials/style") %>
+
+<header
+  class="fixed inset-x-0 top-0 z-50 bg-gray-900/95 backdrop-blur-md border-b border-white/10 shadow-[0_4px_8px_-5px_rgba(0,0,0,0.4)] mb-8"
+>
+  <nav
+    aria-label="Global"
+    class="flex items-center justify-between p-6 lg:px-8"
+  >
+    <div class="flex lg:flex-1">
+      <a
+        href="#"
+        class="-m-1.5 p-1.5 text-white hover:text-yellow-300 transition duration-300 font-bold text-2xl"
+      >
+        SRK Solution
+      </a>
+    </div>
+    <div class="flex lg:hidden">
+      <button
+        type="button"
+        command="show-modal"
+        commandfor="mobile-menu"
+        class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-200"
+      >
+        <span class="sr-only">Open main menu</span>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          data-slot="icon"
+          aria-hidden="true"
+          class="size-6"
+        >
+          <path
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+    <div class="hidden lg:flex lg:gap-x-12">
+      <a
+        href="/#"
+        class="<%= currentPath === '/#' ? 'text-yellow-300' : 'text-white hover:text-yellow-300' %> text-md font-semibold"
+        >Home</a
+      >
+      <a
+        href="/#services"
+        class="<%= currentPath === '/#services' ? 'text-yellow-300' : 'text-white hover:text-yellow-300' %> text-md font-semibold"
+        >Service</a
+      >
+      <a
+        href="/#about"
+        class="text-md font-semibold text-white hover:text-yellow-300 transition duration-300"
+        >About</a
+      >
+      <% if (isLoggedIn) { %>
+      <a
+        href="/add-vehicle"
+        class="<%= currentPath === '/add-vehicle' ? 'text-yellow-300' : 'text-white hover:text-yellow-300' %> text-md font-semibold"
+        >Add-Vehicel</a
+      >  
+      <a
+        href="/dashboard"
+         class="<%= currentPath === '/dashboard' ? 'text-yellow-300' : 'text-white hover:text-yellow-300' %> text-md font-semibold"
+        >Dashboard</a
+      >
+      
+      <% } %>
+    </div>
+
+
+
+  <div class="hidden lg:flex lg:flex-1 lg:justify-end items-center gap-6">
+
+  <% if (!isLoggedIn) { %>
+
+    <a href="/login"
+      class="text-md font-semibold text-white hover:text-yellow-300 transition duration-300 px-5">
+      Log in
+    </a>
+
+    <a href="/signup"
+      class="text-md font-semibold text-white hover:text-yellow-300 transition duration-300">
+      Sign up
+    </a>
+
+  <% } else { %>
+
+    <!-- Username -->
+    <span class="text-green-500 font-semibold px-5">
+      <p>Welcome, <%= user.name %></p>
+    </span>
+
+    <!-- Logout Button -->
+    <form action="/logout" method="POST" class="inline">
+      <button type="submit"
+        class="text-md font-semibold py-1 text-white hover:text-red-400 transition duration-300 cursor-pointer">
+        Logout
+      </button>
+    </form>
+
+  <% } %>
+
+</div>
+  
+  </nav>
+  
+  
+  
+  
+  
+  
+  <el-dialog>
+    <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+      <div tabindex="0" class="fixed inset-0 focus:outline-none">
+        <el-dialog-panel
+          class="fixed right-0 z-50 w-full overflow-y-hidden bg-gray-900 p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10"
+        >
+          <div class="flex items-center justify-between">
+            <a href="#" class="-m-1.5 p-1.5 text-white"> SRK Solution </a>
+            <button
+              type="button"
+              command="close"
+              commandfor="mobile-menu"
+              class="-m-2.5 rounded-md p-2.5 text-gray-200"
+            >
+              <span class="sr-only">Close menu</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                data-slot="icon"
+                aria-hidden="true"
+                class="size-6"
+              >
+                <path
+                  d="M6 18 18 6M6 6l12 12"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="mt-6 flow-root">
+            <div class="-my-6 divide-y divide-white/10">
+              <div class="space-y-2 py-6">
+                <a
+                  href="/#"
+                  class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
+                  >Home</a
+                >
+                <a
+                  href="/#services"
+                  class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
+                  >Service</a
+                >
+                <a
+                  href="/#about"
+                  class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
+                  >About</a
+                >
+                <% if (isLoggedIn) { %>
+                  <a
+                     href="/add-vehicle"
+                      class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
+                    >Add-Vehicle</a
+                  >
+                  <a
+                    href="/dashboard"
+                    class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
+                    >Dashboard</a
+                    >
+                <% } %>
+              </div>
+              <div class="py-6">
+  <% if (!isLoggedIn) { %>  
+
+    <a href="/login"
+      class="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold text-white hover:bg-white/5">
+      Log in
+    </a>
+
+    <a href="/signup"
+      class="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold text-white hover:bg-white/5">
+      Sign up
+    </a>
+
+  <% } else { %>
+    <!-- Username -->
+    <span class="text-yellow-300 font-semibold px-5">
+      <p>Welcome 🎉<%= user.name %></p>
+    </span>
+
+
+    <form action="/logout" method="POST">
+      <button type="submit"
+        class="-mx-3 block w-full text-left rounded-lg px-3 py-2.5 text-base font-semibold text-red-400 hover:bg-white/5">
+        Logout
+      </button>
+    </form>
+
+  <% } %>
+</div>
+            </div>
+          </div>
+        </el-dialog-panel>
+      </div>
+    </dialog>
+  </el-dialog>
+</header>
+
+<script>
+  const links = document.querySelectorAll("nav a");
+
+  links.forEach(link => {
+    link.addEventListener("click", function () {
+      // remove all active
+      links.forEach(l => l.classList.remove("text-yellow-300"));
+
+      // add active to clicked
+      this.classList.add("text-yellow-300");
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<%-include("../partials/style") %> <%-include("../partials/header") %>
+
+<main class="flex min-h-screen bg-gray-900 relative">
+
+  <div class="bg-gray-900 flex-1 border-2 rounded-3xl border-yellow-300 mt-20 p-3">
+     
+    <div class="flex justify-center mt-4 mb-4">
+  <div
+    class="group relative w-full sm:w-[400px] md:w-[500px] lg:w-[550px] 
+           p-[1px] rounded-2xl 
+           bg-gradient-to-br from-yellow-400/30 via-indigo-500/20 to-transparent 
+           hover:from-yellow-400 hover:via-indigo-500 transition duration-500">
+
+    <div
+      class="flex items-center justify-center gap-3
+             bg-white/5 backdrop-blur-xl 
+             rounded-2xl px-6 py-5 
+             transition duration-300 group-hover:bg-white/10">
+
+      <!-- ICON -->
+      <div class="text-yellow-300 text-2xl sm:text-3xl">
+        <i class="fa-solid fa-car-side"></i>
+      </div>
+
+      <!-- TEXT -->
+      <h3 class="text-lg sm:text-xl md:text-2xl font-semibold text-yellow-300 tracking-wide">
+        Total Vehicles :
+        <span class="text-white font-bold ml-1">
+          <%= vehicles.length %>
+        </span>
+      </h3>
+
+    </div>
+  </div>
+</div>
+
+      <form method="GET" action="/dashboard" 
+  class="flex flex-col sm:flex-row gap-3 p-3 items-stretch sm:items-center">
+
+  <!-- 🔍 SEARCH INPUT -->
+  <div class="relative w-full sm:flex-1">
+
+    <!-- ICON -->
+    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </span>
+
+    <input
+      type="text"
+      name="search"
+      list="vehicleSuggestions"
+      value="<%= search || '' %>"
+      placeholder="Search vehicle / owner..."
+      class="w-full pl-10 pr-4 py-3 sm:py-4 
+             bg-gray-800/70 text-white 
+             border border-gray-700 
+             rounded-xl 
+             focus:outline-none 
+             focus:ring-2 focus:ring-yellow-300 
+             transition 
+             text-sm sm:text-base"
+    />
+  </div>
+
+  <!-- DATALIST -->
+  <datalist id="vehicleSuggestions">
+    <% vehicles.forEach(v => { %>
+      <option value="<%= v.vehicleNumber %>"></option>
+      <option value="<%= v.ownerName %>"></option>
+    <% }) %>
+  </datalist>
+
+  <!-- FILTER -->
+  <select name="type"
+    onchange="this.form.submit()"
+    class="w-full sm:w-auto px-4 py-3 sm:py-4 
+           bg-gray-800 text-white 
+           border border-gray-700 
+           rounded-xl">
+    <option value="">Filter</option>
+    <option value="insurance" <%= filterType === 'insurance' ? 'selected' : '' %>>Insurance</option>
+    <option value="puc" <%= filterType === 'puc' ? 'selected' : '' %>>PUC</option>
+    <option value="tax" <%= filterType === 'tax' ? 'selected' : '' %>>Tax</option>
+    <option value="fitness" <%= filterType === 'fitness' ? 'selected' : '' %>>Fitness</option>
+  </select>
+
+  <!-- SEARCH BUTTON -->
+  <button type="submit"
+    class="w-full sm:w-auto px-5 py-3 sm:py-4 
+           text-yellow-300 border border-yellow-400 
+           rounded-xl 
+           hover:shadow-[0_0_15px_rgba(253,224,71,0.6)] 
+           transition">
+    Search
+  </button>
+
+  <!-- CLEAR -->
+  <a href="/dashboard"
+    class="w-full sm:w-auto text-center px-5 py-3 sm:py-4 
+           bg-red-500/20 text-red-400 
+           rounded-xl">
+    Clear
+  </a>
+
+</form>
+      
+
+      <!-- Vehicle Data Table -->
+
+      <%-include("../service/vehicleInfo") %>
+      
+      
+    </div>
+  </div>
+
+  <script>
+  // Remove search query after load (so refresh = clean dashboard)
+  if (window.location.search.includes("search=")) {
+    window.history.replaceState({}, document.title, "/dashboard");
+  }
+</script>
+
+</main>
+
+                   

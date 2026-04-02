@@ -1,0 +1,279 @@
+<%-include("../partials/style") %>
+
+<div class="mt-8">
+
+
+  <!-- ✅ MOBILE VIEW -->
+  <div class="grid gap-4 sm:hidden">
+     <% 
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(userAgent || "");
+      %>
+    <% vehicles.forEach((v, index) => { %>
+
+      <div class="bg-gray-900/60 border border-gray-700 rounded-xl p-4 shadow">
+
+        <div class="flex justify-between items-center mb-2">
+          <h2 class="text-yellow-300 font-semibold"><%= v.vehicleNumber %></h2>
+          <span class="text-xs text-gray-400"><%= index + 1 %></span>
+        </div>
+
+        <p class="text-sm text-gray-300"><strong>Owner:</strong> <%= v.ownerName %></p>
+        <p class="text-sm text-gray-300"><strong>Mobile:</strong> <%= v.mobileNumber %></p>
+
+        <!-- EXPIRY STATUS -->
+        <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+
+          <p class="text-white font-bold">
+            Insurance:
+            <span class="<%= v.insuranceStatus.class %>">
+               <i class="fa-solid <%= v.insuranceStatus.icon %> mr-1"></i>
+              <%= v.insuranceStatus.text %>
+            </span>
+          </p>
+
+          <p class="text-white font-bold">
+            PUC:
+            <span class="<%= v.pucStatus.class %>">
+              <i class="fa-solid <%= v.pucStatus.icon %> mr-1"></i>
+              <%= v.pucStatus.text %>
+            </span>
+          </p>
+
+          <p class="text-white font-bold">
+            Tax:
+            <span class="<%= v.taxStatus.class %>">
+              <i class="fa-solid <%= v.taxStatus.icon %> mr-1"></i>
+              <%= v.taxStatus.text %>
+            </span>
+          </p>
+
+          <p class="text-white font-bold">
+            Fitness:
+            <span class="<%= v.fitnessStatus.class %>">
+              <i class="fa-solid <%= v.fitnessStatus.icon %> mr-1"></i>
+              <%= v.fitnessStatus.text %>
+            </span>
+          </p>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="flex justify-between mt-4 gap-2">
+          <a href="/edit-vehicle/<%= v._id %>" class="flex-1">
+            <button class="w-full py-2 text-xs bg-yellow-400/20 text-yellow-300 rounded-lg">
+              Edit
+           </button>
+          </a>
+          <form action="/delete-vehicle/<%= v._id %>" method="POST" class="flex-1">
+             <button class="w-full py-2 text-xs bg-red-500/20 text-red-400 rounded-lg">
+              Delete
+            </button>
+          </form>
+        </div>
+        
+       
+
+         <%
+            const message = encodeURIComponent(generateMessage(v, user));
+            const phone = "91" + v.mobileNumber;
+
+            const whatsappLink = isMobile ? `whatsapp://send?phone=${phone}&text=${message}`: `https://web.whatsapp.com/send?phone=${phone}&text=${message}`;
+          %> 
+          
+          <a 
+            href="<%= whatsappLink %>"
+            class="block w-full mt-3 py-2 text-center text-xs bg-green-500/20 text-green-400 rounded-lg font-semibold">
+            <i class="fa-brands fa-whatsapp mr-1"></i>
+            Send WhatsApp
+          </a>
+
+          <button 
+            onclick="openDetails(decodeURIComponent('<%= encodeURIComponent(JSON.stringify(v)) %>'))"
+            class="block w-full mt-2 py-2 text-center text-xs bg-blue-500/20 text-blue-400 rounded-lg font-semibold">
+            <i class="fa-solid fa-eye mr-1"></i>
+                View Details
+          </button>
+          
+
+      </div>
+
+    <% }) %>
+  </div>
+
+
+  <!-- ✅ DESKTOP VIEW -->
+  <div class="hidden sm:block bg-gray-900/60 backdrop-blur-lg border border-gray-700 rounded-2xl shadow-xl overflow-hidden">
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left text-gray-300">
+
+        <thead class="text-xs uppercase bg-gray-800/70 text-yellow-300">
+          <tr>
+            <th class="px-6 py-4">S No.</th>
+            <th class="px-6 py-4">Vehicle</th>
+            <th class="px-6 py-4">Owner</th>
+            <th class="px-6 py-4">Mobile</th>
+            <th class="px-6 py-4">Insurance</th>
+            <th class="px-6 py-4">PUC</th>
+            <th class="px-6 py-4">Tax</th>
+            <th class="px-6 py-4">Fitness</th>
+            <th class="px-6 py-4">Action</th>
+            <th class="px-6 py-4">Send</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% vehicles.forEach((v, index) => { %>
+
+            <tr class="border-b border-gray-800 hover:bg-gray-800/50">
+
+              <td class="px-6 py-4 text-white"><%= index + 1 %></td>
+              <td class="px-6 py-4 text-yellow-300 font-semibold"><%= v.vehicleNumber %></td>
+              <td class="px-6 py-4"><%= v.ownerName %></td>
+              <td class="px-6 py-4"><%= v.mobileNumber %></td>
+
+              <td class="px-6 py-4 <%= v.insuranceStatus.class %>">
+                <i class="fa-solid <%= v.insuranceStatus.icon %> mr-1"></i>
+                <%= v.insuranceStatus.text %>
+              </td>
+
+              <td class="px-6 py-4 <%= v.pucStatus.class %>">
+                <i class="fa-solid <%= v.pucStatus.icon %> mr-1"></i> 
+                <%= v.pucStatus.text %>
+              </td>
+
+              <td class="px-6 py-4 <%= v.taxStatus.class %>">
+                <i class="fa-solid <%= v.taxStatus.icon %> mr-1"></i>
+                <%= v.taxStatus.text %>
+              </td>
+
+              <td class="px-6 py-4 <%= v.fitnessStatus.class %>">
+                <i class="fa-solid <%= v.fitnessStatus.icon %> mr-1"></i>
+                <%= v.fitnessStatus.text %>
+              </td>
+
+              <td class="px-6 py-4 space-x-2">
+                <a href="/edit-vehicle/<%= v._id %>" class="flex-1">
+                  <button class="w-full py-2 text-xs bg-yellow-400/20 text-yellow-300 rounded-lg">
+                    Edit
+                 </button>
+                </a>
+                <form action="/delete-vehicle/<%= v._id %>" method="POST" class="flex-1">
+                   <button class="w-full py-2 text-xs mt-1 bg-red-500/20 text-red-400 rounded-lg">
+                      Delete
+                   </button>
+                </form>
+              </td>
+
+              <td class="px-6 py-4">
+                <%
+                   const message = encodeURIComponent(generateMessage(v, user));
+                   const phone = "91" + v.mobileNumber;
+
+                   const whatsappLink = isMobile ? `whatsapp://send?phone=${phone}&text=${message}`: `https://web.whatsapp.com/send?phone=${phone}&text=${message}`;
+                %>
+
+                <a 
+                  href="<%= whatsappLink %>"
+                  class="block w-full mt-3 py-2 text-center text-xs bg-green-500/20 text-green-400 rounded-lg font-semibold">
+                  <i class="fa-brands fa-whatsapp mr-1"></i>
+                  Send WhatsApp
+                </a>
+                <button 
+                    onclick="openDetails(decodeURIComponent('<%= encodeURIComponent(JSON.stringify(v)) %>'))"
+                    class="block w-full mt-2 py-2 text-center text-xs bg-blue-500/20 text-blue-400 rounded-lg font-semibold">
+                    <i class="fa-solid fa-eye mr-1"></i>
+                    Details
+                </button>
+              </td>
+
+            </tr>
+
+          <% }) %>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div id="detailsModal"  class="fixed inset-0 bg-black/30 backdrop-blur-xs hidden items-center justify-center z-50 transition-all duration-300">
+  
+  <div class="bg-gray-900 border border-gray-700 rounded-xl p-6 w-[95%] max-w-xl relative">
+
+    <!-- Close -->
+    <button onclick="closeDetails()" class="absolute top-2 right-3 text-gray-400 hover:text-white text-lg">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <h2 class="text-xl text-yellow-300 font-semibold mb-3" id="d_vehicle"></h2>
+
+    <p class="text-sm text-gray-300"><strong>Owner:</strong> <span id="d_owner"></span></p>
+    <p class="text-sm text-gray-300"><strong>Mobile:</strong> <span id="d_mobile"></span></p>
+    
+
+    <div class="mt-3 text-sm text-white font-bold">
+      <p><strong>Insurance:</strong> <span id="d_insurance"></span><span class="text-gray-400 text-xs ml-2" id="d_insurance_date"></span></p>
+
+      <p><strong>PUC:</strong> <span id="d_puc"></span><span class="text-gray-400 text-xs ml-2" id="d_puc_date"></span></p>
+      <p><strong>Tax:</strong> <span id="d_tax"></span><span class="text-gray-400 text-xs ml-2" id="d_tax_date"></span></p>
+      <p><strong>Fitness:</strong> <span id="d_fitness"></span><span class="text-gray-400 text-xs ml-2" id="d_fitness_date"></span></p>
+    </div>
+
+  </div>
+</div>
+<script>
+function openDetails(v) {
+  v = JSON.parse(v); 
+  const modal = document.getElementById("detailsModal");
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.classList.add("overflow-hidden");
+
+  document.getElementById("d_vehicle").innerText = v.vehicleNumber;
+  document.getElementById("d_owner").innerText = v.ownerName;
+  document.getElementById("d_mobile").innerText = v.mobileNumber;
+
+  
+
+  // STATUS (days left)
+  document.getElementById("d_insurance").innerText = v.insuranceStatus.text;
+  document.getElementById("d_puc").innerText = v.pucStatus.text;
+  document.getElementById("d_tax").innerText = v.taxStatus.text;
+  document.getElementById("d_fitness").innerText = v.fitnessStatus.text;
+
+  // EXACT DATE 👇
+  document.getElementById("d_insurance_date").innerText = `(${formatDate(v.insuranceExpiry)})`;
+  document.getElementById("d_puc_date").innerText = `(${formatDate(v.pucExpiry)})`;
+  document.getElementById("d_tax_date").innerText = `(${formatDate(v.taxExpiry)})`;
+  document.getElementById("d_fitness_date").innerText = `(${formatDate(v.fitnessExpiry)})`;
+}
+
+function formatDate(date) {
+  if (!date) return "No date";
+
+  const d = new Date(date);
+  return d.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+function closeDetails() {
+  const modal = document.getElementById("detailsModal");
+
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+
+  // 👇 IMPORTANT (restore scroll)
+  document.body.classList.remove("overflow-hidden");
+}
+document.getElementById("detailsModal").addEventListener("click", function(e) {
+  if (e.target.id === "detailsModal") {
+    closeDetails();
+  }
+});
+
+</script>
